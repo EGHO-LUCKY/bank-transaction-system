@@ -4,6 +4,7 @@ import helmet from "helmet";
 import authRoutes from "./modules/auth/auth.routes.js";
 import { authenticate } from "./middleware/auth.middleware.js";
 import { authorize } from "./middleware/role.middleware.js";
+import accountRoutes from "./modules/accounts/account.routes.js";
 
 const app = express();
 
@@ -71,6 +72,7 @@ app.get(
 
 // Register routes
 app.use("/api/auth", authRoutes);
+app.use("/api/accounts", accountRoutes);
 
 // 404 handler
 app.use((req, res) => {
