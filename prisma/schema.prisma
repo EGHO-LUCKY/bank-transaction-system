@@ -1,0 +1,128 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum AccountType {
+  SAVINGS
+  CURRENT
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+  CLOSED
+}
+
+enum TransactionType {
+  DEPOSIT
+  WITHDRAWAL
+  TRANSFER
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+}
+
+enum EntryType {
+  DEBIT
+  CREDIT
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  password     String
+  role         UserRole @default(CUSTOMER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  customer     Customer?
+}
+
+model Customer {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  firstName   String
+  lastName    String
+  phone       String   @unique
+  address     String?
+  dateOfBirth DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accounts    Account[]
+  beneficiaries Beneficiary[]
+}
+
+model Account {
+  id            String        @id @default(uuid())
+  accountNumber String        @unique
+  accountName   String
+  accountType   AccountType   @default(SAVINGS)
+  balance       Decimal       @default(0) @db.Decimal(18, 2)
+  status        AccountStatus @default(ACTIVE)
+  customerId    String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  transactions  Transaction[] @relation("AccountTransactions")
+  ledgerEntries LedgerEntry[]
+}
+
+model Transaction {
+  id              String            @id @default(uuid())
+  reference       String            @unique
+  type            TransactionType
+  amount          Decimal           @db.Decimal(18, 2)
+  status          TransactionStatus @default(PENDING)
+  description     String?
+  sourceAccountId String?
+  destinationAccountId String?
+  createdAt       DateTime          @default(now())
+
+  sourceAccount   Account? @relation("AccountTransactions", fields: [sourceAccountId], references: [id])
+  ledgerEntries   LedgerEntry[]
+}
+
+model LedgerEntry {
+  id            String    @id @default(uuid())
+  transactionId String
+  accountId     String
+  entryType     EntryType
+  amount        Decimal   @db.Decimal(18, 2)
+  createdAt     DateTime  @default(now())
+
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  account       Account     @relation(fields: [accountId], references: [id])
+}
+
+model Beneficiary {
+  id            String   @id @default(uuid())
+  customerId    String
+  accountNumber String
+  bankName      String
+  accountName   String
+  createdAt     DateTime @default(now())
+
+  customer      Customer @relation(fields: [customerId], references: [id])
+}

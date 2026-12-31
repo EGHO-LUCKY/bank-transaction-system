@@ -1,0 +1,45 @@
+{
+  "name": "bank-transaction-system",
+  "version": "1.0.0",
+  "description": "A banking transaction system",
+  "homepage": "https://github.com/EGHO-LUCKY/bank-transaction-system#readme",
+  "bugs": {
+    "url": "https://github.com/EGHO-LUCKY/bank-transaction-system/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EGHO-LUCKY/bank-transaction-system.git"
+  },
+  "license": "ISC",
+  "author": "LUCKY EGHO",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
+    "nodemon": "^3.1.15"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "prisma": {
+      "mysql2": "3.25.0"
+    }
+  }
+}
