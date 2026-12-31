@@ -163,3 +163,4 @@ vite.config.ts.timestamp-*
 .windsurf/
 
 skills-lock.json
+requestLocal.http
